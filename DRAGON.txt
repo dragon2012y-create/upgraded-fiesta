@@ -1,0 +1,41 @@
+-- 1. โหลดไลบรารี WindUI เวอร์ชันล่าสุด
+local WindUI = loadstring(game:HttpGet("https://github.com/Footagesus/WindUI/releases/latest/download/main.lua"))()
+
+-- 2. สร้างหน้าต่างหลัก (Window) พร้อมระบบคีย์
+local Window = WindUI:CreateWindow({
+    Title = "My Private UI",
+    Author = "by You",
+    Icon = "lucide:shield", -- เปลี่ยนไอคอนเป็นรูปโล่
+    
+    -- ⬇️⬇️⬇️ ระบบคีย์ ⬇️⬇️⬇️
+    KeySystem = {
+        Title = "Key Verification",
+        Note = "กรุณากรอกคีย์เพื่อเข้าใช้งาน",
+        
+        -- ฟังก์ชันตรวจสอบคีย์
+        KeyValidator = function(key)
+            -- แปลงคีย์ที่พิมพ์มาเป็นตัวพิมพ์ใหญ่ก่อนเทียบ เพื่อให้ไม่สนใจตัวเล็ก-ใหญ่
+            return string.upper(key) == "DRAGON" 
+        end,
+        
+        SaveKey = false, -- ไม่จำคีย์ ต้องกรอกคีย์ใหม่ทุกครั้งที่รันสคริปต์
+    }
+    -- ⬆️⬆️⬆️ จบระบบคีย์ ⬆️⬆️⬆️
+})
+
+-- 3. สร้างแท็บ (Tab) หลัก
+local MainTab = Window:Tab({
+    Title = "Home",
+    Icon = "lucide:home"
+})
+
+-- 4. เพิ่มปุ่ม (Button) และการทำงานเมื่อคลิก
+MainTab:Button({
+    Title = "ทดสอบระบบ",
+    Callback = function()
+        WindUI:Notify({
+            Title = "ยินดีด้วย!",
+            Content = "คุณกรอกคีย์ DRAGON ถูกต้อง และเข้าใช้งาน UI ได้แล้ว"
+        })
+    end
+})
